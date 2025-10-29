@@ -1,9 +1,11 @@
 const notifier = require('node-notifier');
 require('dotenv').config();
 
-const app = express();
+
 const APP_ID = process.env.APP_ID || 'NodeFyjs';
 const PORT = process.env.PORT || 3000;
+const express = require('express');
+const app = express();
 
 app.use(express.json());
 
