@@ -6,6 +6,7 @@ npm install --save node-notifier
 npm install express --save
 npm install body-parser
 npm install nodemon --save
+npm dotenv
 
 echo package-lock.json >> .gitignore
 
