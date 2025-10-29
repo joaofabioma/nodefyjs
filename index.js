@@ -1,32 +1,29 @@
 const notifier = require('node-notifier');
-const path = require('path');
-
-const express = require('express');
+require('dotenv').config();
 
 const app = express();
+const APP_ID = process.env.APP_ID || 'NodeFyjs';
+const PORT = process.env.PORT || 3000;
 
+app.use(express.json());
 
-//app.use(express.urlencoded())
+app.get('/', (req, res) => {
+  res.json({ info: 'Node.js, Express, and Postgres API' });
 
-app.use(express.json())
+  notifier.notify({
+    appID: APP_ID,
+    title: 'Notificação!',
 
-app.get('/', (request, response) => {
-    response.json({info: 'Node.js, Express, and Postgres API'});
-    notifier.notify({
-        appID: 'NodeFyjs',
-        title: 'Notificação!',
-        message: 'Alguem acessou',
-        icon: path.join(__dirname + '/assets', 'exc.png'),
-        sound: true,
-        wait: true
-      },
-      function (err, response) {
-        console.log(response);
-        //console.log('Teste');
-        console.log(request.headers);
-      }
-    );
+    message: 'Alguém acessou',
+    icon: path.join(__dirname + '/assets', 'exc.png'),
+    sound: true,
+    wait: true
+  }, (err, response) => {
+    console.log(response);
+    console.log(req.headers);
+  });
+});
 
-})
-
-app.listen(3000);
+app.listen(PORT, () => {
+  console.log(`🚀 App ${APP_ID} rodando na porta ${PORT}`);
+});
